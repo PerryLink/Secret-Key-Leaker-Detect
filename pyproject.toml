@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "secret-key-leaker-detect"
+version = "0.1.0"
+description = "实时检测并阻止 AI 流式输出中的密钥泄露"
+authors = ["Chance Dean <novelnexusai@outlook.com>"]
+readme = "README.md"
+packages = [{include = "secret_key_leaker_detect", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+rich = "^13.7.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+
+[tool.poetry.scripts]
+secret-key-leaker-detect = "secret_key_leaker_detect.cli:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
