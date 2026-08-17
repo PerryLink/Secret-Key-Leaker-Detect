@@ -61,11 +61,44 @@ As a CLI tool:
 echo "Your key is sk-abc123def456ghi789jkl" | secret-key-leaker-detect
 ```
 
+## Detected pattern
+
+`sk-[a-zA-Z0-9]{20,}` — OpenAI-style API keys. The sliding-window buffer defaults to 100 characters
+and can be tuned with `SecretDetector(buffer_size=...)`.
+
+## Project structure
+
+```
+secret-key-leaker-detect/
+├── src/secret_key_leaker_detect/
+│   ├── __init__.py          # Package entry point
+│   ├── core.py              # Core detector (SecretDetector)
+│   ├── exceptions.py        # SecretLeakException definition
+│   ├── cli.py               # CLI entry point
+│   └── __main__.py          # python -m support
+├── tests/                   # test_core.py, test_exceptions.py, test_cli.py
+├── pyproject.toml           # Poetry configuration
+├── LICENSE                  # Apache License 2.0
+└── CONTRIBUTING.md
+```
+
+## Tech stack
+
+- **Python 3.8+** — programming language
+- **Rich** — terminal color output
+- **pytest** — testing framework
+- **Poetry** — dependency management
+
 ## Development
 
 ```bash
 python -m pytest -v
 ```
+
+## Related
+
+- [dsh-defend](https://github.com/PerryLink/dsh-defend) — the DSH plugin this project was ported into
+- [PerryLink](https://github.com/PerryLink) — the PerryLink DSH Plugin Family
 
 ## License
 

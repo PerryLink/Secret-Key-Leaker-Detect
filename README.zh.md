@@ -59,11 +59,44 @@ except SecretLeakException as e:
 echo "Your key is sk-abc123def456ghi789jkl" | secret-key-leaker-detect
 ```
 
+## 检测模式
+
+`sk-[a-zA-Z0-9]{20,}` —— OpenAI 风格的 API 密钥。滑动窗口缓冲区默认为 100 字符，
+可通过 `SecretDetector(buffer_size=...)` 调整。
+
+## 项目结构
+
+```
+secret-key-leaker-detect/
+├── src/secret_key_leaker_detect/
+│   ├── __init__.py          # 包入口
+│   ├── core.py              # 核心检测器（SecretDetector）
+│   ├── exceptions.py        # SecretLeakException 异常定义
+│   ├── cli.py               # CLI 入口
+│   └── __main__.py          # 支持 python -m 运行
+├── tests/                   # test_core.py、test_exceptions.py、test_cli.py
+├── pyproject.toml           # Poetry 配置
+├── LICENSE                  # Apache License 2.0
+└── CONTRIBUTING.md
+```
+
+## 技术栈
+
+- **Python 3.8+** — 编程语言
+- **Rich** — 终端彩色输出
+- **pytest** — 测试框架
+- **Poetry** — 依赖管理
+
 ## 开发
 
 ```bash
 python -m pytest -v
 ```
+
+## 相关项目
+
+- [dsh-defend](https://github.com/PerryLink/dsh-defend) — 本项目被移植进的 DSH 插件
+- [PerryLink](https://github.com/PerryLink) — PerryLink DSH 插件家族
 
 ## 许可证
 
