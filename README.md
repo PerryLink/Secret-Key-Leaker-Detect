@@ -1,6 +1,7 @@
 <div align="center">
 
 # Secret-Key-Leaker-Detect
+[![Gitee](https://img.shields.io/badge/Gitee-mirror-c71d23?logo=gitee)](https://gitee.com/perrylink/secret-key-leaker-detect)
 
 **Real-time detection and interruption of secret key leaks (`sk-*` API keys) in AI streaming output.**
 
