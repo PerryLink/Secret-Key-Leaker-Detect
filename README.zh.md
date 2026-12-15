@@ -16,8 +16,10 @@
 
 ## 功能简介
 
-`Secret-Key-Leaker-Detect` 包装文本块流，并实时扫描匹配 `sk-[a-zA-Z0-9]{20,}` 模式（OpenAI 风格的
-API 密钥）的密钥。它维护一个滑动窗口缓冲区（默认 100 字符），因此跨多个块分割的密钥同样会被捕获。
+`Secret-Key-Leaker-Detect` 包装文本块流，并实时扫描 `sk-*` API 密钥，包括 OpenAI 旧式
+密钥（`sk-...`）、项目/服务密钥（`sk-proj-...`、`sk-svcacct-...`）以及 Anthropic 密钥
+（`sk-ant-...`）。它维护一个滑动窗口缓冲区（默认 100 字符），因此跨多个块分割的密钥同样会被捕获。
+检测始终在截断之前对完整缓冲区执行，因此大 chunk 行首的密钥不会被漏掉。
 一旦匹配成功，它会抛出 `SecretLeakException`，中断输出流并打印红色 `[CENSORED]` 告警，防止密钥继续泄露。
 
 ## 特性
@@ -61,8 +63,9 @@ echo "Your key is sk-abc123def456ghi789jkl" | secret-key-leaker-detect
 
 ## 检测模式
 
-`sk-[a-zA-Z0-9]{20,}` —— OpenAI 风格的 API 密钥。滑动窗口缓冲区默认为 100 字符，
-可通过 `SecretDetector(buffer_size=...)` 调整。
+`sk-[A-Za-z0-9][A-Za-z0-9_-]{19,}` —— OpenAI 旧式、OpenAI 项目/服务密钥及 Anthropic API 密钥。
+滑动窗口缓冲区默认为 100 字符，可通过 `SecretDetector(buffer_size=...)` 调整；
+缓冲区仅用于跨 chunk 匹配，检测始终在截断前对完整内容执行。
 
 ## 项目结构
 

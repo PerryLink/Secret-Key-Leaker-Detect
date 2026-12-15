@@ -27,3 +27,14 @@ def test_detect_secret_in_input(monkeypatch, capsys):
 
     captured = capsys.readouterr()
     assert "[CENSORED]" in captured.out
+
+
+def test_stream_markup_is_forwarded_literally(monkeypatch, capsys):
+    """输入中的 Rich 标记应原样输出，而不是解析成样式或抛错"""
+    test_input = StringIO("正常[/red]文本 [bold]x\n")
+    monkeypatch.setattr('sys.stdin', test_input)
+
+    main()
+
+    captured = capsys.readouterr()
+    assert "正常[/red]文本 [bold]x" in captured.out

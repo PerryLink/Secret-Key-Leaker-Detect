@@ -18,10 +18,12 @@
 ## What it does
 
 `Secret-Key-Leaker-Detect` wraps a stream of text chunks and scans them in real time for secret
-keys matching the pattern `sk-[a-zA-Z0-9]{20,}` (OpenAI-style API keys). It keeps a sliding-window
-buffer (default 100 characters), so a key split across multiple chunks is still caught. On a match it
-raises `SecretLeakException`, interrupting the stream and printing a red `[CENSORED]` alert before any
-more of the key can leak.
+keys matching `sk-*` API keys, including OpenAI legacy keys (`sk-...`), project/service keys
+(`sk-proj-...`, `sk-svcacct-...`) and Anthropic keys (`sk-ant-...`). It keeps a sliding-window
+buffer (default 100 characters), so a key split across multiple chunks is still caught. The full
+buffer is checked before trimming, so a key at the start of a large chunk is not missed. On a match
+it raises `SecretLeakException`, interrupting the stream and printing a red `[CENSORED]` alert
+before any more of the key can leak.
 
 ## Features
 
@@ -64,8 +66,10 @@ echo "Your key is sk-abc123def456ghi789jkl" | secret-key-leaker-detect
 
 ## Detected pattern
 
-`sk-[a-zA-Z0-9]{20,}` — OpenAI-style API keys. The sliding-window buffer defaults to 100 characters
-and can be tuned with `SecretDetector(buffer_size=...)`.
+`sk-[A-Za-z0-9][A-Za-z0-9_-]{19,}` — OpenAI-style, OpenAI project/service and Anthropic API keys.
+The sliding-window buffer defaults to 100 characters and can be tuned with
+`SecretDetector(buffer_size=...)`. The buffer is used for cross-chunk matches; detection always
+runs on the untrimmed buffer.
 
 ## Project structure
 
